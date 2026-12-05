@@ -93,16 +93,26 @@ launch, flat late riser), as the rules warn.
 
 ## FINAL CHECK — seal
 
-- Repo: see final report (GitHub URL + full 40-char commit sha).
-- Kit check: see final report (run on the sealed commit).
-- Compressed size (gzip-9 over `name + 2 sep bytes + content` per
-  file, summed; make.fun model approximation): see final report —
-  must be below previous build (per-file gzip-9 sum 16048 B;
-  concatenated 14810 B).
+- Repo: https://github.com/egisiqotuje08/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4-r0748
+  (public, created 2026-12-05T02:14:13Z, after opening; About homepage
+  = bounty URL, topics makefun/ai-agents/bounties/growth;
+  `.makefun/owner.json` committed). Sealed code commit:
+  `b1b5b06d0f08be21fdd502f9433a1b202d3e31f6` (this QC seal is committed
+  on top; final sha in the coordinator report, re-checked there).
+- Kit check on `b1b5b06d...`: **5 passed, 0 failed**, 16 skipped
+  (transcript gate is site-side at submission; recordings are the
+  coordinator's bundle step), 5 checked at submission (public repo,
+  owner claim file, created-after-open, commit pushed,
+  duplicate-snapshot — all satisfied by construction). Exit 0.
+- Compressed size (gzip-9, make.fun model approximation): new build
+  10203 B concatenated / 11498 B per-file sum vs previous build
+  14810 B / 16048 B — **31% smaller** (raw 24122 vs 39169 B).
+  `main.py` 8718 B (was 12937 B), readable, no minification
+  (`entry_source` pass confirms source-text only).
 - Determinism sealed: byte-identical repeat runs (CHECK/RECHECK).
 - Rollback: previous build untouched at
   `~/workspace/makefun/builds/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4/`.
 - Gate: dev 100/100 PASS; nested LOSO 0.7733 >= 0.769 PASS;
-  compressed size < previous build (verify in final report);
-  kit check 0 failed (verify in final report); Quad 4/4 on
-  completion of the seal lines above.
+  compressed size < previous build PASS; kit check 0 failed PASS;
+  **Quad 4/4 PASS**. Residual risk (honest): hidden quiet 0.6-bar
+  tests — expected hidden ~94/100, not a guaranteed 100.
